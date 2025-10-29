@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
-
+import BACKEND_URL from "../constants";
 const Register = () => {
   const [form, setForm] = useState({ name: "", dob: "", email: "", password: "" });
   const [error, setError] = useState("");
@@ -15,7 +15,7 @@ const Register = () => {
     setError("");
 
     try {
-      const { data } = await axios.post("http://localhost:3000/api/auth/register", form);
+      const { data } = await axios.post(`${BACKEND_URL}/api/auth/register`, form);
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
       navigate("/dashboard");
