@@ -18,7 +18,7 @@ const Login = () => {
       const { data } = await axios.post(`${BACKEND_URL}/api/auth/login`, form);
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
-      navigate("/dashboard");
+      navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Invalid credentials");
     }
